@@ -20,7 +20,7 @@ A small utility to scrape game covers for your RGXX devices
 | RG28xx | 3 | Portrait display (rotated 90°) |
 | RG35xx+ | 4 | |
 | RG35xxH | 5 | Tested ✓ |
-| RG35xxSP | 6 | |
+| RG35xxSP | 6 | Community-tested ✓ ([#29](https://github.com/Julioevm/tiny-scraper/issues/29)) |
 | RG40xxH | 7 | |
 | RG40xxV | 8 | Tested ✓ |
 | RG35xxPRO | 9 | |
@@ -32,7 +32,7 @@ Could also be compatible with other Anbernic handhelds running a Python version 
 To install Tiny Scraper on your Anbernic device, follow these steps:
 
 1. **Download the Latest Release:**
-   - Navigate to the [Releases](https://github.com/Julioevm/tiny-scraper/releases) page and download the latest version of TinyScraper.zip.
+   - Navigate to the [Releases](https://github.com/Julioevm/tiny-scraper/releases) page and download the latest version of tiny-scraper.zip.
 
 2. **Transfer to Device:**
    - Extract and copy the content of the downloaded zip to the `APPS` directory of your Anbernic. You can copy it in `/mnt/sdcard/Roms/APPS` if you want the app on the SD2 or `/mnt/mmc/Roms/APPS` for the SD1.
@@ -53,7 +53,7 @@ To install Tiny Scraper on your Anbernic device, follow these steps:
 
 - Region let's you prioritize the region of the media to download. Some games have different covers for Japan, some for Europe and some for the rest of the world. If the region is not specified it will prioritize the world covers, also if the media type is not available on the preferred region, we will get the first one available. Valid regions are `wor`, `jp`, `eu`, `asi`, `kr`, `ss`, `us`.
 
-- Resize: `true` or `false` — Will resize the downloaded media to 320 by 240, saving space and avoiding slowdowns when listing the roms. But it might make scraping in bulk a bit slower.
+- Resize: `true` or `false` — Will downscale downloaded media to fit within 320×240 while preserving its original aspect ratio. Smaller images are not upscaled. This saves space and avoids slowdowns when listing the roms. But it might make scraping in bulk a bit slower.
 
 3. **Start Tiny Scraper:**
    - From the main menu, go to App Center, select Apps and launch Tiny Scraper.
@@ -70,9 +70,9 @@ Any issue should be logged in the log.txt file inside the `tiny_scraper` folder.
 To create a new release, push a version tag to the repo. This triggers the [release workflow](.github/workflows/release.yml) which builds the `.zip` and creates a GitHub Release with auto-generated notes.
 
 ```bash
-# Make sure you're on main and up to date
-git checkout main
-git pull origin main
+# Make sure you're on master and up to date
+git checkout master
+git pull origin master
 
 # Create and push a new version tag
 git tag v1.x.x

@@ -125,7 +125,7 @@ struct input_event {
 
 - **media_type:** `ss` (screenshot), `sstitle` (title screen), `box-2D`, `box-3D`, `mixrbv1`, `mixrbv2`, etc.
 - **region:** `wor`, `jp`, `eu`, `asi`, `kr`, `ss`, `us`
-- **resize:** When `true`, images are downscaled to 320×240 using `Image.LANCZOS`
+- **resize:** When `true`, images are downscaled to fit within 320×240 without upscaling or distorting aspect ratio, using `Image.thumbnail` with `Image.LANCZOS`
 
 ---
 
@@ -177,7 +177,7 @@ The app **cannot run fully on a desktop** — it requires SDL2, `/dev/input/even
 
 1. Tag-based: push a `v*` tag → GitHub Actions builds `tiny-scraper.zip` and creates a Release.
 2. Manual: run `release.sh` (Linux/macOS) or `release.ps1` (Windows PowerShell) to create the zip locally.
-3. The zip bundles: `tiny-scraper.sh`, `tiny_scraper/`, `Imgs/`, `README.md`.
+3. The zip bundles: `tiny-scraper.sh`, `tiny_scraper/`, `Imgs/`, `readme.md`.
 
 ```bash
 git tag v1.x.x

@@ -11,7 +11,7 @@ if (Test-Path $STAGING) {
 }
 New-Item -Path $STAGING -ItemType Directory | Out-Null
 
-Copy-Item -Path "tiny-scraper.sh", "README.md" -Destination $STAGING
+Copy-Item -Path "tiny-scraper.sh", "readme.md" -Destination $STAGING
 Copy-Item -Path "tiny_scraper", "Imgs" -Destination $STAGING -Recurse
 
 $textExtensions = @("*.sh", "*.py", "*.md", "*.txt", "*.cfg", "*.ini", "*.json", "*.yaml", "*.yml", "*.toml")
