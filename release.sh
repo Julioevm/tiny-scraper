@@ -8,6 +8,6 @@ if [ -f "$ZIP_FILE" ]; then
 fi
 
 # Create the zip file with the necessary files and directories
-zip -r "$ZIP_FILE" tiny-scraper.sh tiny_scraper Imgs README.md
+zip -r "$ZIP_FILE" tiny-scraper.sh tiny_scraper Imgs readme.md
 
 echo "Release bundle created: $ZIP_FILE"

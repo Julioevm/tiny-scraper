@@ -346,7 +346,7 @@ def save_screenshot(img_path: Path, screenshot: bytes) -> None:
         print("Resizing image...")
         img = Image.open(BytesIO(screenshot))
         target_size = (320, 240)
-        img = img.resize(target_size, Image.LANCZOS)
+        img.thumbnail(target_size, Image.LANCZOS)
         img.save(img_path)
     else:
         img_path.write_bytes(screenshot)
